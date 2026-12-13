@@ -1,0 +1,17 @@
+
+{
+    "name": "climatesense-nepal",
+    "version": "1.0.0",
+    "description": "Climate awareness and article hub for Nepal",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "keywords": [
+        "climate",
+        "nepal",
+        "environment",
+        "education"
+    ],
+    "license": "MIT"
+}
