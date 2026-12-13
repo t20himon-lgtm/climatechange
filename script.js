@@ -811,3 +811,85 @@ const externalQuizzes = [
     });
 
 })();
+
+
+/* =====================================================================
+   Animated clicks & back-to-top icon (added)
+   ===================================================================== */
+
+(function initClickEffects() {
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const rippleTargets = ".primary-button, .nav-button, .filter-btn, .quiz-button, .quiz-option, .back-to-top";
+
+    function spawn(element, lifetime) {
+        document.body.appendChild(element);
+        element.addEventListener("animationend", () => element.remove(), { once: true });
+        setTimeout(() => element.remove(), lifetime); // safety net
+    }
+
+    // One delegated listener, so it also works for cards and quiz buttons
+    // that are created later by the rest of this script.
+    document.addEventListener("pointerdown", event => {
+
+        if (reduceMotion.matches) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+
+        const button = event.target.closest(rippleTargets);
+
+        if (button) {
+
+            if (button.disabled) return;
+
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height) * 2;
+            const ripple = document.createElement("span");
+
+            ripple.className = "ripple";
+            ripple.setAttribute("aria-hidden", "true");
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+            ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+
+            button.appendChild(ripple);
+            ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+            setTimeout(() => ripple.remove(), 900);
+            return;
+        }
+
+        const ring = document.createElement("div");
+
+        ring.className = "click-ring";
+        ring.setAttribute("aria-hidden", "true");
+        ring.style.left = `${event.clientX}px`;
+        ring.style.top = `${event.clientY}px`;
+
+        spawn(ring, 900);
+    });
+
+})();
+
+
+(function initBackToTop() {
+
+    const link = document.createElement("a");
+
+    link.href = "#home";
+    link.className = "back-to-top";
+    link.setAttribute("aria-label", "Back to top");
+    link.innerHTML =
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" ' +
+        'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+
+    document.body.appendChild(link);
+
+    function update() {
+        link.classList.toggle("show", window.scrollY > 600);
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+
+})();

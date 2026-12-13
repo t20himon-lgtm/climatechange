@@ -600,3 +600,237 @@ footer {
     html { scroll-behavior: auto; }
     .ridge, .sun { animation: none; }
 }
+
+/* =====================================================================
+   Animated icons & animated clicks (added)
+   ===================================================================== */
+
+/* ---------- Animated icons ---------- */
+
+/* Logo mountain floats gently, and wobbles on hover */
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes logoWobble {
+    0% { transform: rotate(0) scale(1); }
+    25% { transform: rotate(-12deg) scale(1.15); }
+    50% { transform: rotate(9deg) scale(1.15); }
+    75% { transform: rotate(-5deg) scale(1.08); }
+    100% { transform: rotate(0) scale(1); }
+}
+
+.logo svg { animation: logoFloat 3.2s ease-in-out infinite; transform-origin: 50% 85%; }
+.logo:hover svg { animation: logoWobble 0.6s ease; }
+.logo:active svg { transform: scale(0.88); }
+
+/* Hero sun breathes with a soft glow (keeps the original rise-in entrance) */
+@keyframes sunPulse {
+    0%, 100% { transform: scale(1); opacity: 0.92; }
+    50% { transform: scale(1.09); opacity: 1; }
+}
+
+.ridges .sun {
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0 0 18px rgba(242, 184, 75, 0.55));
+    animation:
+        rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+        sunPulse 4s ease-in-out 1.2s infinite;
+}
+
+/* Little arrow icons on article and quiz links that nudge on hover */
+.article-link::after,
+.quiz-link::after {
+    content: "\2197";
+    content: "\2197" / "";
+    display: inline-block;
+    margin-left: 0.3rem;
+    transition: transform 0.2s ease;
+}
+
+.article-link:hover::after,
+.quiz-link:hover::after,
+.article-link:focus-visible::after,
+.quiz-link:focus-visible::after { transform: translate(3px, -3px); }
+
+/* Team avatars bounce when you hover a member */
+@keyframes avatarBounce {
+    0% { transform: translateY(0) scale(1); }
+    35% { transform: translateY(-8px) scale(1.1); }
+    60% { transform: translateY(0) scale(0.95); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+.team-member { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.team-member:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(14, 34, 51, 0.1); }
+.team-member:hover .avatar { animation: avatarBounce 0.6s ease; }
+
+/* Back-to-top button (created by script.js) with a bobbing arrow */
+@keyframes arrowBob {
+    0%, 100% { transform: translateY(1px); }
+    50% { transform: translateY(-3px); }
+}
+
+.back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(14, 34, 51, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px) scale(0.8);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, background-color 0.2s ease;
+}
+
+.back-to-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { background: var(--ink-soft); }
+.back-to-top.show:active { transform: scale(0.9); }
+.back-to-top svg { animation: arrowBob 1.6s ease-in-out infinite; }
+.back-to-top:hover svg { animation-duration: 0.7s; }
+
+/* ---------- Animated clicks ---------- */
+
+/* Ripple on button-like elements (spans added by script.js) */
+.primary-button,
+.nav-button,
+.filter-btn,
+.quiz-button,
+.quiz-option,
+.back-to-top {
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep the back-to-top button pinned (the rule above would make it relative) */
+.back-to-top { position: fixed; }
+
+.primary-button,
+.nav-button,
+.filter-btn,
+.quiz-button,
+.quiz-option {
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Press feedback */
+.primary-button:active,
+.nav-button:active,
+.filter-btn:active,
+.quiz-button:active,
+.quiz-option:not(:disabled):active { transform: scale(0.95); }
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.28;
+    transform: scale(0);
+    pointer-events: none;
+    animation: ripple 0.6s ease-out forwards;
+}
+
+@keyframes ripple {
+    to { transform: scale(1); opacity: 0; }
+}
+
+/* Expanding ring wherever else you click or tap */
+.click-ring {
+    position: fixed;
+    z-index: 9999;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 2px solid var(--sun);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(14, 34, 51, 0.25);
+    pointer-events: none;
+    animation: clickRing 0.55s ease-out forwards;
+}
+
+@keyframes clickRing {
+    from { transform: scale(0.2); opacity: 0.95; }
+    to { transform: scale(1.6); opacity: 0; }
+}
+
+/* Selecting a filter pops the button */
+@keyframes pop {
+    0% { transform: scale(0.9); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.filter-btn.active { animation: pop 0.3s ease; }
+
+/* Quiz answers react: correct pops, wrong shakes */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+}
+
+.quiz-option.correct { animation: pop 0.4s ease; }
+.quiz-option.wrong { animation: shake 0.4s ease; }
+
+/* Soft fade-up when cards, questions and results appear */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+.article-card,
+.quiz-link-card { animation: fadeUp 0.4s ease-out backwards; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+
+.article-card:nth-child(2), .quiz-link-card:nth-child(2) { animation-delay: 0.04s; }
+.article-card:nth-child(3), .quiz-link-card:nth-child(3) { animation-delay: 0.08s; }
+.article-card:nth-child(4), .quiz-link-card:nth-child(4) { animation-delay: 0.12s; }
+.article-card:nth-child(5), .quiz-link-card:nth-child(5) { animation-delay: 0.16s; }
+.article-card:nth-child(n+6), .quiz-link-card:nth-child(n+6) { animation-delay: 0.2s; }
+
+.article-card:hover,
+.quiz-link-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(14, 34, 51, 0.12); }
+
+.quiz-question,
+.quiz-options,
+.quiz-feedback,
+.quiz-result { animation: fadeUp 0.35s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+    .logo svg,
+    .logo:hover svg,
+    .ridges .sun,
+    .back-to-top svg,
+    .team-member:hover .avatar,
+    .filter-btn.active,
+    .quiz-option.correct,
+    .quiz-option.wrong,
+    .article-card,
+    .quiz-link-card,
+    .quiz-question,
+    .quiz-options,
+    .quiz-feedback,
+    .quiz-result { animation: none; }
+
+    .ripple, .click-ring { display: none; }
+
+    .article-card:hover,
+    .quiz-link-card:hover,
+    .team-member:hover,
+    .article-link:hover::after,
+    .quiz-link:hover::after { transform: none; }
+
+    .primary-button, .nav-button, .filter-btn, .quiz-button, .quiz-option,
+    .back-to-top, .article-card, .quiz-link-card, .team-member { transition: none; }
+}
