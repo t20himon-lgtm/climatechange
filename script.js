@@ -471,3 +471,233 @@ function drawClimateChart() {
 }
 
 drawClimateChart();
+
+
+// ---------- Climate quiz ----------
+// Every question is based on a published report, and each answer links to its source.
+
+const quizQuestions = [
+
+    {
+        question: "Scientists often compare today's temperature with which period to estimate pre-industrial levels?",
+        options: ["1850–1900", "1950–1980", "1991–2020", "1750–1800"],
+        answer: 0,
+        explanation: "The IPCC uses 1850–1900 to approximate pre-industrial temperature. It is the usual reference when people talk about 1.5 °C or 2 °C of warming.",
+        source: "IPCC",
+        url: "https://www.ipcc.ch/report/ar6/wg2/downloads/outreach/IPCC_AR6_WGII_IntroductionWGII.pdf"
+    },
+
+    {
+        question: "According to the WMO, how far above the 1850–1900 average was global temperature in 2025?",
+        options: ["0.6 °C", "1.0 °C", "1.44 °C", "2.4 °C"],
+        answer: 2,
+        explanation: "The WMO combined eight datasets and found 1.44 °C (give or take 0.13 °C). The 2023–2025 average was 1.48 °C.",
+        source: "WMO",
+        url: "https://wmo.int/news/media-centre/wmo-confirms-2025-was-one-of-warmest-years-record"
+    },
+
+    {
+        question: "What is the main temperature goal of the Paris Agreement?",
+        options: [
+            "Well below 2 °C, and pursue efforts to limit warming to 1.5 °C",
+            "Below 3 °C, and pursue efforts to limit warming to 2 °C",
+            "Below 1 °C, and pursue efforts to limit warming to 0.5 °C",
+            "Hold warming at exactly 2.5 °C"
+        ],
+        answer: 0,
+        explanation: "The treaty was adopted in Paris in December 2015 and entered into force on 4 November 2016.",
+        source: "UNFCCC",
+        url: "https://unfccc.int/process-and-meetings/the-Paris-agreement"
+    },
+
+    {
+        question: "Over the past 250 years, about how much more acidic has the ocean become?",
+        options: ["About 2%", "About 10%", "About 26%", "About 70%"],
+        answer: 2,
+        explanation: "The ocean absorbs carbon dioxide from the air, which lowers its pH. NOAA reports it is about 26% more acidic on average.",
+        source: "NOAA",
+        url: "https://oceanacidification.noaa.gov/OurChangingOcean.aspx"
+    },
+
+    {
+        question: "How many people in Asia depend on water from Hindu Kush Himalaya snow and ice?",
+        options: ["About 200 million", "About 700 million", "About 2 billion", "About 5 billion"],
+        answer: 2,
+        explanation: "ICIMOD says the snow and ice feed 12 rivers that supply 2 billion people. On current emissions, the region's glaciers could lose up to 80% of their volume by 2100.",
+        source: "ICIMOD",
+        url: "https://www.icimod.org/press-release/landmark-report-on-impacts-of-disappearing-snow-and-ice-in-the-hindu-kush-himalaya-current-emissions-path-threatens-two-billion-people-and-is-accelerating-species-extinction"
+    },
+
+    {
+        question: "Which years does Nepal's first National Adaptation Plan cover?",
+        options: ["2010–2020", "2021–2050", "2025–2030", "2050–2100"],
+        answer: 1,
+        explanation: "The plan sets out 64 priority programmes to help Nepal prepare for climate risks such as floods, droughts and glacial lake outburst floods.",
+        source: "Green Climate Fund",
+        url: "https://knowledge.greenclimate.fund/readiness/stories/nepal-success-story"
+    },
+
+    {
+        question: "What share of the world's electricity came from renewable sources in 2024?",
+        options: ["About 12%", "About 22%", "About 32%", "About 52%"],
+        answer: 2,
+        explanation: "IRENA data show renewables supplied 31.7% of global electricity in 2024, and renewable generation grew by 9.8% that year.",
+        source: "IRENA",
+        url: "https://unfccc.int/news/renewable-power-generation-records-its-fastest-growth-ever"
+    }
+
+];
+
+(function initQuiz() {
+
+    const card = document.getElementById("quizCard");
+
+    if (!card) return;
+
+    let current = 0;
+    let score = 0;
+
+    function shuffle(list) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function make(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    }
+
+    function showQuestion() {
+
+        const item = quizQuestions[current];
+        const total = quizQuestions.length;
+        let answered = false;
+
+        card.innerHTML = "";
+
+        card.appendChild(make("p", "quiz-progress", `Question ${current + 1} of ${total}`));
+
+        const bar = make("div", "quiz-bar");
+        const fill = make("span");
+        fill.style.width = `${(current / total) * 100}%`;
+        bar.appendChild(fill);
+        card.appendChild(bar);
+
+        const heading = make("h3", "quiz-question", item.question);
+        heading.tabIndex = -1;
+        card.appendChild(heading);
+
+        const optionList = make("div", "quiz-options");
+        optionList.setAttribute("role", "group");
+        optionList.setAttribute("aria-label", "Answer choices");
+
+        const feedback = make("div", "quiz-feedback");
+        feedback.setAttribute("aria-live", "polite");
+
+        const next = make("button", "quiz-button", current + 1 === total ? "See my score" : "Next question");
+        next.type = "button";
+        next.hidden = true;
+
+        const buttons = [];
+
+        shuffle(item.options.map((text, index) => ({ text, index }))).forEach(option => {
+
+            const button = make("button", "quiz-option", option.text);
+            button.type = "button";
+
+            button.addEventListener("click", () => {
+
+                if (answered) return;
+                answered = true;
+
+                const isCorrect = option.index === item.answer;
+
+                if (isCorrect) score++;
+
+                buttons.forEach(entry => {
+                    entry.button.disabled = true;
+                    if (entry.index === item.answer) entry.button.classList.add("correct");
+                });
+
+                if (!isCorrect) button.classList.add("wrong");
+
+                feedback.appendChild(make("p", "verdict", isCorrect ? "Correct." : "Not quite."));
+                feedback.appendChild(make("p", "", item.explanation));
+
+                const sourceLine = make("p", "");
+                sourceLine.append("Source: ");
+                const link = make("a", "", item.source);
+                link.href = item.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                sourceLine.appendChild(link);
+                feedback.appendChild(sourceLine);
+
+                next.hidden = false;
+            });
+
+            buttons.push({ button, index: option.index });
+            optionList.appendChild(button);
+        });
+
+        next.addEventListener("click", () => {
+            current++;
+            if (current < total) showQuestion(); else showResult();
+        });
+
+        card.append(optionList, feedback, next);
+
+        heading.focus({ preventScroll: true });
+    }
+
+    function showResult() {
+
+        const total = quizQuestions.length;
+        let message;
+
+        if (score >= total - 1) {
+            message = "Excellent. You know your climate facts.";
+        } else if (score >= Math.ceil(total / 2)) {
+            message = "Good work. The articles above can help you fill in the gaps.";
+        } else {
+            message = "A good start. The articles above are a great place to learn more.";
+        }
+
+        card.innerHTML = "";
+
+        const result = make("div", "quiz-result");
+
+        const heading = make("h3", "quiz-score", `You scored ${score} out of ${total}`);
+        heading.tabIndex = -1;
+
+        const actions = make("div", "quiz-actions");
+
+        const again = make("button", "quiz-button", "Try again");
+        again.type = "button";
+        again.addEventListener("click", start);
+
+        const read = make("a", "", "Read the articles");
+        read.href = "#articles";
+
+        actions.append(again, read);
+        result.append(heading, make("p", "", message), actions);
+        card.appendChild(result);
+
+        heading.focus({ preventScroll: true });
+    }
+
+    function start() {
+        current = 0;
+        score = 0;
+        showQuestion();
+    }
+
+    document.getElementById("quizStart").addEventListener("click", start);
+
+})();
