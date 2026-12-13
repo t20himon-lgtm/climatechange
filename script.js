@@ -556,6 +556,7 @@ const quizQuestions = [
 
     let current = 0;
     let score = 0;
+    let questions = quizQuestions.slice();
 
     function shuffle(list) {
         const copy = list.slice();
@@ -575,8 +576,8 @@ const quizQuestions = [
 
     function showQuestion() {
 
-        const item = quizQuestions[current];
-        const total = quizQuestions.length;
+        const item = questions[current];
+        const total = questions.length;
         let answered = false;
 
         card.innerHTML = "";
@@ -658,7 +659,7 @@ const quizQuestions = [
 
     function showResult() {
 
-        const total = quizQuestions.length;
+        const total = questions.length;
         let message;
 
         if (score >= total - 1) {
@@ -695,6 +696,7 @@ const quizQuestions = [
     function start() {
         current = 0;
         score = 0;
+        questions = shuffle(quizQuestions);
         showQuestion();
     }
 
