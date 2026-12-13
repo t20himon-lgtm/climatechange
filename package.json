@@ -4,6 +4,10 @@
     "version": "1.0.0",
     "description": "Climate awareness and article hub for Nepal",
     "main": "server.js",
+    "type": "module",
+    "engines": {
+        "node": ">=18"
+    },
     "scripts": {
         "start": "node server.js"
     },
