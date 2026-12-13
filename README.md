@@ -6,7 +6,8 @@ v<div align="center">
 
 A climate awareness hub for Nepal and the Himalaya, with curated research, an animated climate timeline and interactive quizzes.
 
-![Status]([https://img.shields.io/badge/status-hackathon%20prototype-1f4560](https://climatechange.thapahimon98.workers.dev/#home))
+![Status]([
+https://climatechange.thapahimon98.workers.dev/#home))
 ![Made with](chat gpt claude)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-3b7547)
 ![Node](https://img.shields.io/badge/node-LTS-2b5f9e)
