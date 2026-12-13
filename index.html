@@ -1,224 +1,141 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Explore climate change articles, research and environmental news with ClimateSense Nepal.">
-
     <title>ClimateSense Nepal | Climate Article Hub</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M1 27 11 8l6 11 4-6 10 14Z" fill="currentColor"/></svg>
+            ClimateSense
+        </a>
 
-<header class="navbar">
+        <nav aria-label="Main">
+            <a href="#home">Home</a>
+            <a href="#articles">Articles</a>
+            <a href="#about">About</a>
+            <a href="#team">Team</a>
+        </nav>
 
-    <a href="#home" class="logo">
-        <span>🌍</span> ClimateSense
-    </a>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#articles">Articles</a>
-        <a href="#about">About</a>
-    </nav>
-
-    <a href="#articles" class="nav-button">
-        Explore Now ↗
-    </a>
-
-</header>
+        <a href="#articles" class="nav-button">Browse articles</a>
+    </header>
 
 
-    <!-- Hero -->
     <section class="hero" id="home">
-
         <div class="hero-content">
-
-            <span class="hero-tag">
-                KNOWLEDGE FOR A GREENER FUTURE
-            </span>
-
             <h1>
-                Understand Climate.
-                <span>Protect Our Future.</span>
+                Understand climate.
+                <span>Protect our future.</span>
             </h1>
 
             <p>
-                Explore trusted climate research, environmental
-                articles and global insights. Discover how climate
-                change affects Nepal and our planet.
+                Trusted research and articles on climate change, with a focus
+                on what it means for Nepal and the Himalaya.
             </p>
 
-            <a href="#articles" class="primary-button">
-                Explore Articles →
-            </a>
-
+            <a href="#articles" class="primary-button">Browse articles</a>
         </div>
 
-        <div class="hero-stats">
-
-            <div>
-                <h2>Global</h2>
-                <p>Climate Research</p>
-            </div>
-
-            <div>
-                <h2>Nepal</h2>
-                <p>Local Perspectives</p>
-            </div>
-
-            <div>
-                <h2>Future</h2>
-                <p>Climate Awareness</p>
-            </div>
-
-        </div>
-
+        <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+            <circle class="sun" cx="1090" cy="86" r="46"/>
+            <path class="ridge back" d="M0 220 120 170 210 200 330 120 430 185 560 95 690 190 800 140 930 200 1060 110 1190 185 1300 150 1440 205V320H0Z"/>
+            <path class="ridge mid" d="M0 262 150 215 260 245 400 175 520 240 640 200 780 255 910 190 1040 250 1180 205 1320 250 1440 225V320H0Z"/>
+            <path class="ridge front" d="M0 302 180 272 340 296 520 258 700 302 880 268 1060 302 1240 274 1440 298V320H0Z"/>
+        </svg>
     </section>
 
 
-    <!-- Articles -->
     <main class="articles-section" id="articles">
 
         <div class="section-heading">
-
-            <span class="section-tag">DISCOVER & LEARN</span>
-
-            <h2>Explore Climate Articles</h2>
-
-            <p>
-                A collection of climate knowledge from trusted
-                organizations and research platforms.
-            </p>
-
+            <h2>Climate articles</h2>
+            <p>Reading from trusted organizations and research platforms.</p>
         </div>
 
-
-        <!-- Search -->
         <div class="search-container">
-
-            <span>⌕</span>
-
             <input
                 type="search"
                 id="searchInput"
-                placeholder="Search articles, topics or organizations..."
+                placeholder="Search by topic, title or organization"
+                aria-label="Search articles"
             >
-
         </div>
 
-
-        <!-- Categories -->
-        <div class="filters">
-
-            <button class="filter-btn active" data-category="All">
-                All Articles
-            </button>
-
-            <button class="filter-btn" data-category="Nepal">
-                Nepal
-            </button>
-
-            <button class="filter-btn" data-category="Research">
-                Research
-            </button>
-
-            <button class="filter-btn" data-category="Global">
-                Global
-            </button>
-
-            <button class="filter-btn" data-category="Environment">
-                Environment
-            </button>
-
-            <button class="filter-btn" data-category="Solutions">
-                Solutions
-            </button>
-
+        <div class="filters" role="group" aria-label="Filter by category">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Nepal">Nepal</button>
+            <button class="filter-btn" data-category="Research">Research</button>
+            <button class="filter-btn" data-category="Global">Global</button>
+            <button class="filter-btn" data-category="Environment">Environment</button>
+            <button class="filter-btn" data-category="Solutions">Solutions</button>
         </div>
 
-
-        <!-- Article count -->
         <div class="results-heading">
-            <h3>Featured Resources</h3>
-            <span id="articleCount">0 Articles</span>
+            <h3>Featured resources</h3>
+            <span id="articleCount" aria-live="polite">0 Articles</span>
         </div>
 
-
-        <!-- Article cards -->
-        <div class="article-grid" id="articleGrid">
-
-        </div>
+        <div class="article-grid" id="articleGrid"></div>
 
     </main>
 
 
-    <!-- About -->
     <section class="about-section" id="about">
-
         <div class="about-content">
-
-            <span class="section-tag">OUR PURPOSE</span>
-
-            <h2>Climate Knowledge for Everyone.</h2>
-
+            <h2>Climate knowledge for everyone.</h2>
             <p>
-                ClimateSense Nepal is an educational platform
-                dedicated to making climate information accessible.
-
-                We connect people with reliable environmental
-                research, climate reports and educational resources
-                from organizations around the world.
+                ClimateSense Nepal is an educational project that makes climate
+                information easier to find. It links to reliable research,
+                reports and learning resources from organizations around the world.
             </p>
-
-            <a href="#articles" class="primary-button">
-                Start Exploring →
-            </a>
-
+            <a href="#articles" class="primary-button">Start reading</a>
         </div>
-
     </section>
 
 
-    <!-- Footer -->
+    <section class="team-section" id="team">
+        <div class="team-inner">
+            <h2>Meet the team</h2>
+            <p>The people behind ClimateSense Nepal.</p>
+
+            <ul class="team-grid">
+                <li class="team-member"><span class="avatar" aria-hidden="true">D</span><span class="member-name">Drishya</span></li>
+                <li class="team-member"><span class="avatar" aria-hidden="true">A</span><span class="member-name">Aakhyan</span></li>
+                <li class="team-member"><span class="avatar" aria-hidden="true">H</span><span class="member-name">Himon</span></li>
+                <li class="team-member"><span class="avatar" aria-hidden="true">S</span><span class="member-name">Simanta</span></li>
+            </ul>
+        </div>
+    </section>
+
+
     <footer>
-
         <div class="footer-content">
-
             <div>
-                <h3>🌍 ClimateSense Nepal</h3>
-
-                <p>
-                    Explore knowledge. Understand climate.
-                    Build a sustainable future.
-                </p>
+                <h3>ClimateSense Nepal</h3>
+                <p>Explore knowledge. Understand climate. Build a sustainable future.</p>
             </div>
 
             <div class="footer-links">
-
                 <a href="#home">Home</a>
                 <a href="#articles">Articles</a>
                 <a href="#about">About</a>
-
+                <a href="#team">Team</a>
             </div>
-
         </div>
 
-        <div class="copyright">
-            © 2026 ClimateSense Nepal. Educational project.
-        </div>
-
+        <div class="copyright">© 2026 ClimateSense Nepal. Educational project.</div>
     </footer>
 
-
     <script src="script.js"></script>
-
 </body>
 </html>
-
