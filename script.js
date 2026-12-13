@@ -1103,3 +1103,49 @@ const externalQuizzes = [
     });
 
 })();
+
+
+/* =====================================================================
+   Quiz start panel content (added)
+   ===================================================================== */
+
+(function initQuizIntro() {
+
+    const card = document.getElementById("quizCard");
+    const start = document.getElementById("quizStart");
+
+    if (!card || !start) return;
+
+    const total = quizQuestions.length;
+    const minutes = Math.max(1, Math.ceil(total / 3));
+
+    function makeEl(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    }
+
+    const intro = makeEl("div", "quiz-intro");
+
+    const icon = makeEl("span", "quiz-intro-icon");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<svg viewBox="0 0 32 32" width="28" height="28"><path d="M1 27 11 8l6 11 4-6 10 14Z" fill="currentColor"/></svg>';
+
+    const title = makeEl("h3", "quiz-intro-title", "Quick climate quiz");
+
+    const text = makeEl("p", "quiz-intro-text",
+        "Test what you know about climate change. After every answer you get a short explanation and a link to the source.");
+
+    const chips = makeEl("ul", "quiz-chips");
+
+    [
+        `${total} questions`,
+        `About ${minutes} ${minutes === 1 ? "minute" : "minutes"}`,
+        "Mixed up every time"
+    ].forEach(label => chips.appendChild(makeEl("li", "", label)));
+
+    intro.append(icon, title, text, chips);
+    card.insertBefore(intro, start);
+
+})();

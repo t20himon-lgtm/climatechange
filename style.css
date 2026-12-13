@@ -1042,3 +1042,128 @@ footer {
     .quiz-card::before,
     .quiz-bar span { animation: none; }
 }
+
+/* =====================================================================
+   Better "Start the quick quiz" area (added)
+   Uses :has(#quizStart), so it only applies before the quiz begins.
+   ===================================================================== */
+
+.quiz-intro-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 1rem;
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--ink) 8%, white);
+    color: var(--ink);
+}
+
+.quiz-intro-icon svg { animation: logoFloat 3.2s ease-in-out infinite; }
+
+.quiz-intro-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.quiz-intro-text { margin: 0 0 1.1rem; max-width: 30rem; color: var(--muted); }
+
+.quiz-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0 0 1.75rem;
+    list-style: none;
+}
+
+.quiz-chips li {
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 6%, white);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.quiz-intro > * { animation: fadeUp 0.5s ease-out backwards; }
+.quiz-intro > :nth-child(2) { animation-delay: 0.08s; }
+.quiz-intro > :nth-child(3) { animation-delay: 0.16s; }
+.quiz-intro > :nth-child(4) { animation-delay: 0.24s; }
+
+/* ---------- Start state: dark mountain panel ---------- */
+
+.quiz-card:has(#quizStart) {
+    padding: clamp(1.75rem, 5vw, 3rem);
+    padding-top: calc(clamp(1.75rem, 5vw, 3rem) + 8px);
+    min-height: 19rem;
+    border-color: transparent;
+    background:
+        radial-gradient(circle at 88% 22%, rgba(242, 184, 75, 0.35) 0, rgba(242, 184, 75, 0) 38%),
+        linear-gradient(160deg, #0b1d2c 0%, #1f4560 65%, #2f6074 100%);
+    color: #fff;
+}
+
+/* Ridges along the bottom of the panel */
+.quiz-card:has(#quizStart)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(62%, 30rem);
+    height: 55%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cpath d='M0 120 60 70 110 100 180 28 250 95 310 58 400 110V160H0Z' fill='%237fadbc' fill-opacity='.55'/%3E%3Cpath d='M0 148 80 108 150 132 230 84 320 130 400 98V160H0Z' fill='%232f6074'/%3E%3C/svg%3E") no-repeat right bottom / 100% 100%;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.quiz-card:has(#quizStart) .quiz-intro,
+.quiz-card:has(#quizStart) #quizStart { position: relative; z-index: 1; }
+
+.quiz-card:has(#quizStart) .quiz-intro-icon { background: rgba(242, 184, 75, 0.18); color: var(--sun); }
+.quiz-card:has(#quizStart) .quiz-intro-text { color: #d6e6ee; }
+
+.quiz-card:has(#quizStart) .quiz-chips li {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* Big golden start button with a play icon and a gentle pulse */
+@keyframes startPulse {
+    0% { box-shadow: 0 0 0 0 rgba(242, 184, 75, 0.55); }
+    70%, 100% { box-shadow: 0 0 0 16px rgba(242, 184, 75, 0); }
+}
+
+.quiz-card:has(#quizStart) #quizStart {
+    display: inline-flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--sun);
+    color: var(--ink);
+    font-size: 1.1rem;
+    animation: startPulse 2.2s ease-out infinite;
+}
+
+.quiz-card:has(#quizStart) #quizStart::before {
+    content: "";
+    width: 0.8em;
+    height: 0.9em;
+    margin-right: 0.65rem;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transition: transform 0.2s ease;
+}
+
+.quiz-card:has(#quizStart) #quizStart:hover { background: #fff; animation-play-state: paused; }
+.quiz-card:has(#quizStart) #quizStart:hover::before { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+    .quiz-intro > *,
+    .quiz-intro-icon svg,
+    .quiz-card:has(#quizStart) #quizStart { animation: none; }
+}
