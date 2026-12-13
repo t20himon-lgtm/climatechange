@@ -206,11 +206,14 @@ function displayArticles() {
         link.className = "article-link";
 
         link.href = article.url;
-link.target = "_blank";
-link.rel = "noopener noreferrer";
-link.textContent = "Read Article →";
-link.setAttribute("aria-label", Read ${article.title} from ${article.source});
-link.target
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent = "Read Article →";
+
+        link.setAttribute("aria-label", `Read ${article.title} from ${article.source}`);
 
 
         card.append(
@@ -263,4 +266,3 @@ filterButtons.forEach(button => {
 // Initial display
 
 displayArticles();
-*
