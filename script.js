@@ -95,6 +95,118 @@ const articles = [
         description: "Explore Himalayan and regional climate knowledge and publications.",
         source: "ICIMOD",
         url: "https://lib.icimod.org/"
+    },
+
+    {
+        title: "Nepal's National Adaptation Plan: Summary",
+        category: "Nepal",
+        description: "The government's plan for building climate resilience in Nepal from 2021 to 2050, with its priority programmes.",
+        source: "Government of Nepal",
+        url: "https://faolex.fao.org/docs/pdf/nep215543.pdf"
+    },
+
+    {
+        title: "Nepal's First National Adaptation Plan",
+        category: "Nepal",
+        description: "How Nepal's first national adaptation plan sets 64 priority programmes to prepare for climate risks.",
+        source: "Green Climate Fund",
+        url: "https://knowledge.greenclimate.fund/readiness/stories/nepal-success-story"
+    },
+
+    {
+        title: "GLOF Sanjibani: Reducing Glacial Lake Flood Risk",
+        category: "Nepal",
+        description: "A UNDP project working to cut flood risks from glacial lakes in Nepal's mountain river basins.",
+        source: "UNDP",
+        url: "https://www.undp.org/nepal/projects/protecting-livelihoods-and-assets-risk-glacial-lake-outburst-floods-glofs-and-climate-change-induced-flooding-glacial-river-basins"
+    },
+
+    {
+        title: "Global Climate Highlights 2025",
+        category: "Research",
+        description: "Copernicus' yearly review of global temperatures, which ranks 2025 as the third-warmest year on record.",
+        source: "Copernicus",
+        url: "https://climate.copernicus.eu/copernicus-2025-was-third-hottest-year-record"
+    },
+
+    {
+        title: "Atmospheric Carbon Dioxide",
+        category: "Research",
+        description: "NASA's tracker of carbon dioxide in the atmosphere, with data you can download.",
+        source: "NASA",
+        url: "https://earth.gov/sealevel/vital-signs/carbon-dioxide/"
+    },
+
+    {
+        title: "WMO Confirms 2025 Was One of the Warmest Years",
+        category: "Global",
+        description: "The WMO combined eight datasets and found 2025 was 1.44 °C above the 1850-1900 average.",
+        source: "WMO",
+        url: "https://wmo.int/news/media-centre/wmo-confirms-2025-was-one-of-warmest-years-record"
+    },
+
+    {
+        title: "The Paris Agreement",
+        category: "Global",
+        description: "The global treaty to keep warming well below 2 °C and pursue efforts to limit it to 1.5 °C.",
+        source: "UNFCCC",
+        url: "https://unfccc.int/process-and-meetings/the-Paris-agreement"
+    },
+
+    {
+        title: "Projected Future Climate Change",
+        category: "Global",
+        description: "An IPCC figure showing how temperature, sea ice, ocean acidity and sea level could change under different emissions scenarios.",
+        source: "IPCC",
+        url: "https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-8"
+    },
+
+    {
+        title: "What Is Ocean Acidification?",
+        category: "Environment",
+        description: "Learn how the ocean absorbs carbon dioxide, and what a more acidic ocean means for marine life.",
+        source: "NOAA",
+        url: "https://oceanservice.noaa.gov/facts/acidification.html"
+    },
+
+    {
+        title: "Forest Loss: Drivers, Data and Trends",
+        category: "Environment",
+        description: "What is causing the world's tree cover loss, and how fires and climate change make recovery harder.",
+        source: "World Resources Institute",
+        url: "https://www.wri.org/insights/forest-loss-drivers-data-trends"
+    },
+
+    {
+        title: "Water, Ice, Society and Ecosystems in the Himalaya",
+        category: "Environment",
+        description: "How disappearing snow and ice affect water, nature and the 2 billion people who depend on Himalayan rivers.",
+        source: "ICIMOD",
+        url: "https://hkh.icimod.org/hi-wise/"
+    },
+
+    {
+        title: "Renewable Power Generation Grows Fastest Ever",
+        category: "Solutions",
+        description: "IRENA's 2026 statistics on how quickly renewable electricity is growing around the world.",
+        source: "IRENA",
+        url: "https://unfccc.int/news/renewable-power-generation-records-its-fastest-growth-ever"
+    },
+
+    {
+        title: "Adaptation Gap Report 2025",
+        category: "Solutions",
+        description: "UNEP's check on how far countries have come in adapting to climate impacts, and the funding that is still missing.",
+        source: "UNEP",
+        url: "https://www.unep.org/resources/adaptation-gap-report-2025"
+    },
+
+    {
+        title: "Net Zero Roadmap",
+        category: "Solutions",
+        description: "The IEA's pathway for the world's energy sector to keep the 1.5 °C goal within reach.",
+        source: "IEA",
+        url: "https://www.iea.org/reports/net-zero-roadmap-a-global-pathway-to-keep-the-15-0c-goal-in-reach"
     }
 
 ];
