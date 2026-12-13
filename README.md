@@ -19,3 +19,5 @@ Then open http://localhost:3000 (set `PORT` to change it).
 ## License
 
 MIT
+
+mainly with the help of ai with the help of claude chatgpt
