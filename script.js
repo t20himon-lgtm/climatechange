@@ -701,3 +701,113 @@ const quizQuestions = [
     document.getElementById("quizStart").addEventListener("click", start);
 
 })();
+
+
+// ---------- More quizzes from trusted sites ----------
+
+const externalQuizzes = [
+
+    {
+        title: "Warm Up: Global Temperature Quiz",
+        type: "Interactive",
+        description: "Ten questions on how global temperature is changing and what it means for Earth's climate.",
+        source: "NASA",
+        action: "Take the quiz",
+        url: "https://climate.nasa.gov/quizzes/global-temp-quiz"
+    },
+
+    {
+        title: "Climate Change Trivia",
+        type: "Interactive",
+        description: "A trivia game on greenhouse gases and what helps reduce them. Score well to earn titles up to Climate Guru.",
+        source: "NASA Climate Kids",
+        action: "Play the trivia",
+        url: "https://climatekids.nasa.gov/trivia"
+    },
+
+    {
+        title: "Earth and Climate Quizzes",
+        type: "Collection",
+        description: "More than a dozen quizzes on climate, oceans, clouds, air, precipitation and the water cycle.",
+        source: "NASA",
+        action: "Browse the quizzes",
+        url: "https://www.nasa.gov/stem-ed-resources/earth-and-climate-quizzes.html"
+    },
+
+    {
+        title: "Take the Climate Quiz",
+        type: "Interactive",
+        description: "Questions on how climate works, starting with the difference between weather and climate.",
+        source: "American Museum of Natural History",
+        action: "Take the quiz",
+        url: "https://www.amnh.org/explore/ology/climate-change/what-do-you-know-about-climate-change2"
+    },
+
+    {
+        title: "How Much Do You Know About Climate Change?",
+        type: "Interactive",
+        description: "A multiple-choice quiz covering sea level rise, the Paris climate conference and clean energy.",
+        source: "US Department of Energy",
+        action: "Take the quiz",
+        url: "https://www.energy.gov/maps/quiz-how-much-do-you-know-about-climate-change"
+    },
+
+    {
+        title: "Climate Challenge on Kahoot!",
+        type: "Kahoot!",
+        description: "Ten climate quizzes on the Kahoot! platform, covering impacts on oceans, communities, food and health.",
+        source: "Columbia Climate School",
+        action: "Play on Kahoot!",
+        url: "https://news.climate.columbia.edu/2018/09/27/interactive-quiz-test-knowledge-climate-change-impacts/"
+    },
+
+    {
+        title: "How Much Do You Really Know About Climate Change?",
+        type: "Questions and answers",
+        description: "Ten climate questions to try on paper first. The answers are at the bottom of the page.",
+        source: "Columbia Climate School",
+        action: "Read the questions",
+        url: "https://news.climate.columbia.edu/2017/09/21/quiz-how-much-do-you-really-know-about-climate-change/"
+    }
+
+];
+
+(function showExternalQuizzes() {
+
+    const grid = document.getElementById("quizGrid");
+
+    if (!grid) return;
+
+    externalQuizzes.forEach(quiz => {
+
+        const card = document.createElement("article");
+        card.className = "quiz-link-card";
+        card.dataset.type = quiz.type;
+
+        const type = document.createElement("span");
+        type.className = "quiz-type";
+        type.textContent = quiz.type;
+
+        const title = document.createElement("h3");
+        title.textContent = quiz.title;
+
+        const description = document.createElement("p");
+        description.textContent = quiz.description;
+
+        const source = document.createElement("div");
+        source.className = "quiz-source";
+        source.textContent = `Source: ${quiz.source}`;
+
+        const link = document.createElement("a");
+        link.className = "quiz-link";
+        link.href = quiz.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = quiz.action;
+        link.setAttribute("aria-label", `${quiz.action}: ${quiz.title} from ${quiz.source}`);
+
+        card.append(type, title, description, source, link);
+        grid.appendChild(card);
+    });
+
+})();

@@ -359,7 +359,7 @@ a { color: inherit; }
 /* ---------- Quiz ---------- */
 
 .quiz-section { padding: clamp(3.5rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem); }
-.quiz-inner { max-width: 48rem; margin: 0 auto; }
+.quiz-inner { max-width: 76rem; margin: 0 auto; }
 
 .quiz-inner h2 {
     margin: 0 0 0.5rem;
@@ -373,6 +373,7 @@ a { color: inherit; }
 .quiz-inner > p { margin: 0 0 2rem; color: var(--muted); }
 
 .quiz-card {
+    max-width: 48rem;
     padding: clamp(1.25rem, 4vw, 2rem);
     background: var(--paper);
     border: 1px solid var(--line);
@@ -432,6 +433,61 @@ a { color: inherit; }
 .quiz-result p { margin: 0 0 1.5rem; color: var(--muted); }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .quiz-actions a { font-weight: 600; color: var(--ink); text-underline-offset: 4px; }
+
+.quiz-more {
+    margin: 3rem 0 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--head);
+    font-size: 1.25rem;
+}
+
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+    gap: 1.25rem;
+}
+
+.quiz-link-card {
+    --c: #2b5f9e;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem 1.4rem 1.25rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--c);
+    border-radius: 0.5rem;
+}
+
+.quiz-link-card:hover { border-color: var(--c); }
+.quiz-link-card[data-type="Kahoot!"] { --c: #9c5d08; }
+.quiz-link-card[data-type="Collection"] { --c: #1b7373; }
+.quiz-link-card[data-type="Questions and answers"] { --c: #3b7547; }
+
+.quiz-type {
+    padding: 0.15rem 0.7rem;
+    margin-bottom: 0.9rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--c) 11%, white);
+    color: var(--c);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.quiz-link-card h3 { margin: 0 0 0.5rem; font-family: var(--head); font-size: 1.3rem; line-height: 1.2; }
+.quiz-link-card p { margin: 0 0 1rem; color: var(--muted); }
+.quiz-link-card .quiz-source { margin-top: auto; margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+
+.quiz-link {
+    font-weight: 600;
+    color: var(--c);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+}
+
+.quiz-link:hover { text-decoration-color: transparent; }
 
 /* ---------- About ---------- */
 
