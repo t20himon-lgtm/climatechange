@@ -1149,3 +1149,151 @@ const externalQuizzes = [
     card.insertBefore(intro, start);
 
 })();
+
+
+/* =====================================================================
+   Animated climate chart (added)
+   The observed line, dots and future scenarios are revealed from left to
+   right (1850 -> 2100) when the chart scrolls into view. A Replay button
+   plays it again.
+   ===================================================================== */
+
+(function animateClimateChart() {
+
+    const host = document.getElementById("climateChart");
+    const svg = host && host.querySelector("svg");
+
+    if (!svg) return;
+
+    const first = svg.querySelector(".scn");
+
+    if (!first) return;
+
+    const NS = "http://www.w3.org/2000/svg";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const box = (svg.getAttribute("viewBox") || "0 0 900 440").split(/\s+/).map(Number);
+    const W = box[2], H = box[3];
+
+    // Clip rectangle that grows to the right
+    const defs = document.createElementNS(NS, "defs");
+    const clip = document.createElementNS(NS, "clipPath");
+    const rect = document.createElementNS(NS, "rect");
+
+    clip.setAttribute("id", "chartReveal");
+    rect.setAttribute("x", "0");
+    rect.setAttribute("y", "0");
+    rect.setAttribute("height", H);
+    rect.setAttribute("width", "0");
+    clip.appendChild(rect);
+    defs.appendChild(clip);
+    svg.insertBefore(defs, svg.firstChild);
+
+    // Everything drawn after the grid and reference lines goes into the revealed group
+    const reveal = document.createElementNS(NS, "g");
+    reveal.setAttribute("class", "chart-reveal");
+    reveal.setAttribute("clip-path", "url(#chartReveal)");
+
+    const toMove = [];
+    for (let node = first; node; node = node.nextElementSibling) toMove.push(node);
+
+    svg.insertBefore(reveal, first);
+    toMove.forEach(node => reveal.appendChild(node));
+
+    // Pulse ring behind the 2025 dot
+    const dots = reveal.querySelectorAll(".chart-dot");
+    const lastDot = dots[dots.length - 1];
+
+    if (lastDot) {
+        const pulse = document.createElementNS(NS, "circle");
+        pulse.setAttribute("class", "chart-pulse");
+        pulse.setAttribute("cx", lastDot.getAttribute("cx"));
+        pulse.setAttribute("cy", lastDot.getAttribute("cy"));
+        pulse.setAttribute("r", lastDot.getAttribute("r"));
+        reveal.insertBefore(pulse, lastDot);
+    }
+
+    // Replay button
+    const tools = document.createElement("div");
+    tools.className = "chart-tools";
+
+    const replay = document.createElement("button");
+    replay.type = "button";
+    replay.className = "quiz-button secondary chart-replay";
+    replay.innerHTML =
+        '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>' +
+        '<span>Replay</span>';
+    tools.appendChild(replay);
+
+    const scroller = host.closest(".chart-card") && host.closest(".chart-card").querySelector(".chart-scroll");
+
+    if (scroller) scroller.parentNode.insertBefore(tools, scroller);
+
+    // Animation
+    let frame = 0;
+
+    function showAll() {
+        cancelAnimationFrame(frame);
+        rect.setAttribute("width", W + 10);
+        host.classList.add("chart-done");
+    }
+
+    function play() {
+
+        if (reduceMotion.matches) {
+            showAll();
+            return;
+        }
+
+        cancelAnimationFrame(frame);
+        host.classList.remove("chart-done");
+        rect.setAttribute("width", "0");
+
+        const duration = 2800;
+        const begin = performance.now();
+
+        function step(now) {
+
+            const t = Math.min(1, (now - begin) / duration);
+            const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+            rect.setAttribute("width", (eased * (W + 10)).toFixed(1));
+
+            if (t < 1) {
+                frame = requestAnimationFrame(step);
+            } else {
+                host.classList.add("chart-done");
+            }
+        }
+
+        frame = requestAnimationFrame(step);
+    }
+
+    replay.addEventListener("click", () => {
+        replay.classList.remove("spin");
+        void replay.offsetWidth;
+        replay.classList.add("spin");
+        play();
+    });
+
+    replay.addEventListener("animationend", () => replay.classList.remove("spin"), true);
+
+    window.addEventListener("beforeprint", showAll);
+
+    // Start when the chart scrolls into view
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                observer.disconnect();
+                play();
+            }
+        }, { threshold: 0.3 });
+
+        observer.observe(host);
+
+    } else {
+        play();
+    }
+
+})();

@@ -1167,3 +1167,58 @@ footer {
     .quiz-intro-icon svg,
     .quiz-card:has(#quizStart) #quizStart { animation: none; }
 }
+
+/* =====================================================================
+   Animated climate chart (added)
+   ===================================================================== */
+
+.chart-tools { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
+
+.chart-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.9rem;
+}
+
+.chart-replay svg { transition: transform 0.2s ease; }
+.chart-replay:hover svg { transform: rotate(-40deg); }
+.chart-replay.spin svg { animation: chartSpin 0.6s ease; }
+
+@keyframes chartSpin { to { transform: rotate(-360deg); } }
+
+/* Pulsing ring around the 2025 point once the lines have been drawn */
+.chart-pulse {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes chartPulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(3.4); opacity: 0; }
+}
+
+.chart-done .chart-pulse { animation: chartPulse 2s ease-out infinite; }
+
+/* Future lines keep flowing forward like a marching trail */
+@keyframes dashFlow { to { stroke-dashoffset: -15; } }
+
+.chart-done .scn-line { animation: dashFlow 1.4s linear infinite; }
+
+/* Hover a scenario to focus on it */
+.scn { transition: opacity 0.2s ease; cursor: default; }
+.scn .scn-line { transition: stroke-width 0.2s ease; }
+#climateChart:has(.scn:hover) .scn:not(:hover) { opacity: 0.25; }
+.scn:hover .scn-line { stroke-width: 4.5; }
+.scn:hover .scn-range { opacity: 0.4; }
+
+@media (prefers-reduced-motion: reduce) {
+    .chart-done .chart-pulse,
+    .chart-done .scn-line,
+    .chart-replay.spin svg { animation: none; }
+}
