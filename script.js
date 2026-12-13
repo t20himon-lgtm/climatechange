@@ -893,3 +893,213 @@ const externalQuizzes = [
     update();
 
 })();
+
+
+/* =====================================================================
+   Quiz type icons, shuffled quizzes & random quiz picker (added)
+   ===================================================================== */
+
+(function initQuizExtras() {
+
+    const grid = document.getElementById("quizGrid");
+    const quizCard = document.getElementById("quizCard");
+
+    if (!grid || !quizCard) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function shuffled(list) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    // ---------- 1. Shuffle the quick quiz questions every time it starts ----------
+    // Listens in the capture phase so the questions are mixed before the
+    // original start / "Try again" handlers run.
+
+    document.addEventListener("click", event => {
+        const button = event.target.closest("#quizStart, #quizCard .quiz-button");
+        if (!button) return;
+        if (button.id === "quizStart" || button.textContent === "Try again") {
+            const mixed = shuffled(quizQuestions);
+            quizQuestions.splice(0, quizQuestions.length, ...mixed);
+        }
+    }, true);
+
+    // ---------- 2. An icon for each type of quiz ----------
+
+    const open = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+
+    const icons = {
+        "Interactive": open + '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+        "Collection": open + '<path class="l1" d="M12 2 2 7l10 5 10-5z"/><path class="l2" d="m2 12 10 5 10-5"/><path class="l3" d="m2 17 10 5 10-5"/></svg>',
+        "Kahoot!": open + '<path d="M6 3.5 9.5 9h-7z"/><path d="m18 3.5 3.5 3.5-3.5 3.5L14.5 7z"/><circle cx="6" cy="17.5" r="3.5"/><rect x="14.5" y="14" width="7" height="7" rx="1"/></svg>',
+        "Questions and answers": open + '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>',
+        "default": open + '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>'
+    };
+
+    const cards = Array.from(grid.querySelectorAll(".quiz-link-card"));
+
+    cards.forEach(card => {
+        const icon = document.createElement("span");
+        icon.className = "quiz-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = icons[card.dataset.type] || icons.default;
+        card.prepend(icon);
+    });
+
+    // ---------- 3. Show the different types in a new random order each visit ----------
+
+    shuffled(cards).forEach(card => grid.appendChild(card));
+
+    // ---------- 4. "Random quiz" button ----------
+
+    const pool = [{
+        kind: "quick",
+        type: "Quick quiz",
+        title: "Quick climate quiz",
+        source: "ClimateSense Nepal",
+        detail: `${quizQuestions.length} questions, mixed up every time`
+    }].concat(externalQuizzes.map(quiz => Object.assign({ kind: "external" }, quiz)));
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "random-quiz";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiz-button random-quiz-button";
+    button.innerHTML =
+        '<span class="dice-icon" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="3" y="3" width="18" height="18" rx="4"/>' +
+        '<g fill="currentColor" stroke="none"><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="16" cy="16" r="1.3"/></g>' +
+        '</svg></span><span>Surprise me with a random quiz</span>';
+
+    const panel = document.createElement("div");
+    panel.className = "random-pick";
+    panel.hidden = true;
+
+    const status = document.createElement("p");
+    status.className = "quiz-sr";
+    status.setAttribute("role", "status");
+
+    wrapper.append(button, panel, status);
+    quizCard.after(wrapper);
+
+    function makeEl(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    }
+
+    function renderPick(item, isRolling) {
+
+        panel.dataset.type = item.type;
+        panel.textContent = "";
+
+        panel.appendChild(makeEl("p", "pick-label", isRolling ? "Picking..." : "Your random pick"));
+        panel.appendChild(makeEl("h4", "pick-title", item.title));
+        panel.appendChild(makeEl("p", "pick-meta",
+            item.kind === "quick"
+                ? `${item.type} \u00b7 ${item.detail}`
+                : `${item.type} \u00b7 ${item.source}`));
+
+        if (isRolling) return;
+
+        if (item.kind === "quick") {
+            const start = makeEl("button", "quiz-button", "Start it now");
+            start.type = "button";
+            start.addEventListener("click", () => {
+                const startButton = document.getElementById("quizStart");
+                if (startButton) startButton.click();
+                quizCard.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
+            });
+            panel.appendChild(start);
+        } else {
+            const link = makeEl("a", "quiz-link", item.action);
+            link.href = item.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.setAttribute("aria-label", `${item.action}: ${item.title} from ${item.source}`);
+            panel.appendChild(link);
+        }
+    }
+
+    function highlight(item) {
+
+        grid.querySelectorAll(".picked").forEach(card => card.classList.remove("picked"));
+
+        if (item.kind !== "external") return;
+
+        const card = Array.from(grid.children).find(entry => {
+            const heading = entry.querySelector("h3");
+            return heading && heading.textContent === item.title;
+        });
+
+        if (!card) return;
+
+        void card.offsetWidth; // restart the glow if the same card is picked again
+        card.classList.add("picked");
+        setTimeout(() => card.classList.remove("picked"), 2200);
+    }
+
+    let lastIndex = -1;
+    let rolling = false;
+
+    function finish(item) {
+        rolling = false;
+        button.classList.remove("rolling");
+        panel.classList.remove("rolling");
+        renderPick(item, false);
+        highlight(item);
+        status.textContent = `Random pick: ${item.title}, ${item.type}.`;
+    }
+
+    button.addEventListener("click", () => {
+
+        if (rolling) return;
+
+        let index;
+
+        do {
+            index = Math.floor(Math.random() * pool.length);
+        } while (index === lastIndex && pool.length > 1);
+
+        lastIndex = index;
+        panel.hidden = false;
+
+        if (reduceMotion.matches) {
+            finish(pool[index]);
+            return;
+        }
+
+        rolling = true;
+        button.classList.remove("rolling");
+        void button.offsetWidth; // restart the dice roll
+        button.classList.add("rolling");
+        panel.classList.add("rolling");
+
+        let ticks = 0;
+
+        const timer = setInterval(() => {
+
+            ticks++;
+
+            if (ticks >= 9) {
+                clearInterval(timer);
+                finish(pool[index]);
+                return;
+            }
+
+            renderPick(pool[Math.floor(Math.random() * pool.length)], true);
+
+        }, 90);
+    });
+
+})();
