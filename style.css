@@ -600,3 +600,133 @@ footer {
     html { scroll-behavior: auto; }
     .ridge, .sun { animation: none; }
 }
+
+/* ---------- Climate effects (animated icons and scene) ---------- */
+
+.effects-section {
+    padding: clamp(3.5rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+    background: var(--snow);
+    border-top: 1px solid var(--line);
+}
+
+.effects-inner { max-width: 76rem; margin: 0 auto; }
+
+.effects-inner h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.effects-inner > p { margin: 0 0 2rem; color: var(--muted); max-width: 42rem; }
+
+.scene-card {
+    margin: 0 0 2rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.scene { display: block; width: 100%; height: auto; }
+
+.scene-card figcaption {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.effects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+}
+
+.effect-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--c);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.effect-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(14, 34, 51, 0.1); }
+
+.effect-card h3 {
+    margin: 0.75rem 0 0.4rem;
+    font-family: var(--head);
+    font-size: 1.3rem;
+}
+
+.effect-card p { margin: 0 0 0.75rem; color: var(--muted); font-size: 1rem; }
+
+.effect-source { font-size: 0.85rem; font-weight: 600; color: var(--c); }
+
+.effects-more { margin: 2rem 0 0; color: var(--muted); }
+.effects-more a { color: var(--ink-soft); font-weight: 600; }
+
+/* Icons */
+
+.effect-icon {
+    width: 72px;
+    height: 72px;
+    color: var(--c);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.effect-icon .solid, .effect-icon .drop, .effect-icon .flame-in, .effect-icon .falling { fill: currentColor; stroke: none; }
+
+/* Scene animation */
+
+.fx-rays { transform-box: fill-box; transform-origin: center; animation: fx-spin 24s linear infinite; }
+.fx-sun-core { transform-box: fill-box; transform-origin: center; animation: fx-pulse 3s ease-in-out infinite; }
+.fx-cloud { animation: fx-drift 18s ease-in-out infinite alternate; }
+.fx-snow { transform-box: fill-box; transform-origin: 50% 0%; animation: fx-shrink 8s ease-in-out infinite alternate; }
+.fx-melt { animation: fx-fall 2.4s ease-in infinite; }
+.fx-melt.m2 { animation-delay: 0.8s; }
+.fx-melt.m3 { animation-delay: 1.6s; }
+.fx-sea { transform-box: fill-box; transform-origin: 100% 50%; animation: fx-rise 8s ease-in-out infinite alternate; }
+
+/* Icon animation */
+
+.ic-glacier .drop { animation: fx-fall 2s ease-in infinite; }
+.ic-glacier .d2 { animation-delay: 1s; }
+.ic-sea .waves { animation: fx-wave 3s ease-in-out infinite alternate; }
+.ic-heat .glow { fill: currentColor; stroke: none; opacity: 0.12; transform-box: fill-box; transform-origin: center; animation: fx-pulse 2.4s ease-in-out infinite; }
+.ic-heat .mercury { fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: 50% 100%; animation: fx-mercury 3.5s ease-in-out infinite alternate; }
+.ic-heat .mercury-bulb { fill: currentColor; stroke: none; }
+.ic-storm .rain { animation: fx-rain 1.1s linear infinite; }
+.ic-storm .r2 { animation-delay: 0.35s; }
+.ic-storm .r3 { animation-delay: 0.7s; }
+.ic-storm .bolt { animation: fx-flash 3s steps(1) infinite; }
+.ic-fire .flame { fill: currentColor; fill-opacity: 0.18; transform-box: fill-box; transform-origin: 50% 100%; animation: fx-flicker 1.2s ease-in-out infinite alternate; }
+.ic-fire .flame-in { transform-box: fill-box; transform-origin: 50% 100%; animation: fx-flicker 0.8s ease-in-out infinite alternate-reverse; }
+.ic-leaf { animation: fx-wilt 6s ease-in-out infinite alternate; }
+.ic-leaf .falling { animation: fx-leaf 4s ease-in infinite; }
+
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+@keyframes fx-pulse { 50% { transform: scale(1.12); } }
+@keyframes fx-drift { to { transform: translateX(60px); } }
+@keyframes fx-shrink { from { transform: scaleY(1); } to { transform: scaleY(0.4); opacity: 0.85; } }
+@keyframes fx-fall { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+@keyframes fx-rise { from { transform: scaleX(0.45); } to { transform: scaleX(1); } }
+@keyframes fx-wave { from { transform: translate(-6px, 4px); } to { transform: translate(6px, -6px); } }
+@keyframes fx-mercury { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+@keyframes fx-rain { 0% { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+@keyframes fx-flash { 0%, 100% { opacity: 1; } 8% { opacity: 0.15; } 12% { opacity: 1; } 16% { opacity: 0.15; } 20% { opacity: 1; } }
+@keyframes fx-flicker { from { transform: scale(1, 1) skewX(-2deg); } to { transform: scale(0.94, 1.08) skewX(3deg); } }
+@keyframes fx-wilt { from { color: #3f8a4a; } to { color: #9a6b2f; } }
+@keyframes fx-leaf { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(-8px, 48px) rotate(120deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-rays, .fx-sun-core, .fx-cloud, .fx-snow, .fx-melt, .fx-sea,
+    .effect-icon *, .ic-leaf, .effect-card { animation: none !important; transition: none; }
+}
