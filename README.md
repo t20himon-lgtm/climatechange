@@ -16,7 +16,7 @@ A climate awareness hub for Nepal and the Himalaya, with curated research, an an
 
 </div>
 
-> Built for the **[Hackathon Name]** vibe coding hackathon by **Team [Team Name]**.
+> Built for the **[tri hackathon]** vibe coding hackathon by **Team [team 40]**.
 
 ---
 
