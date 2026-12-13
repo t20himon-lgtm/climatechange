@@ -464,3 +464,44 @@ footer {
 
 }
 
+/* Navigation click fixes */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar a {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.navbar nav a {
+    display: inline-block;
+    padding: 8px 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Article link fixes */
+
+.article-link {
+    display: inline-block;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+/* Button fixes */
+
+.primary-button,
+.nav-button,
+.filter-btn {
+    cursor: pointer;
+}
+*
