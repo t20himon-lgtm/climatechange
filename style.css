@@ -281,6 +281,81 @@ a { color: inherit; }
     color: var(--muted);
 }
 
+/* ---------- Timeline chart ---------- */
+
+.timeline-section {
+    padding: clamp(3.5rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+}
+
+.timeline-inner { max-width: 76rem; margin: 0 auto; }
+
+.timeline-inner h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.timeline-inner > p { margin: 0 0 2rem; color: var(--muted); }
+
+.chart-card {
+    margin: 0 0 2rem;
+    padding: 1.25rem;
+    background: var(--snow);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+}
+
+.chart-scroll { overflow-x: auto; }
+#climateChart { min-width: 640px; }
+#climateChart svg { display: block; width: 100%; height: auto; }
+
+.chart-card figcaption { margin-top: 0.9rem; font-size: 0.92rem; color: var(--muted); max-width: 52rem; }
+
+.chart-text { fill: var(--muted); font-family: var(--body); font-size: 13px; }
+.chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart-future { fill: #e6eef3; }
+.chart-now { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.chart-ref { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.chart-head { fill: var(--ink); font-family: var(--head); font-weight: 600; font-size: 14px; }
+.chart-past { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.chart-dot { fill: var(--ink); stroke: var(--snow); stroke-width: 2; }
+.chart-leader { stroke: var(--ink); stroke-width: 1; }
+
+.scn { --sc: var(--ink); }
+.scn.high { --sc: #b71f3a; }
+.scn.mid { --sc: #9c5d08; }
+.scn.low { --sc: #1b7373; }
+.scn-line { fill: none; stroke: var(--sc); stroke-width: 3; stroke-dasharray: 9 6; }
+.scn-range { stroke: var(--sc); stroke-width: 10; opacity: 0.22; }
+.scn-name { fill: var(--sc); font-family: var(--head); font-weight: 600; font-size: 14px; }
+.scn-detail { fill: var(--muted); font-family: var(--body); font-size: 13px; }
+
+.timeline-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem;
+}
+
+.timeline-facts h3 {
+    margin: 0 0 0.35rem;
+    padding-top: 0.6rem;
+    border-top: 3px solid var(--ink);
+    font-family: var(--head);
+    font-size: 1.25rem;
+}
+
+.timeline-facts div:nth-child(2) h3 { border-top-color: #b71f3a; }
+.timeline-facts div:nth-child(3) h3 { border-top-color: #9c5d08; }
+.timeline-facts p { margin: 0; color: var(--muted); }
+
+.chart-sources { margin: 1.75rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.chart-sources a { color: var(--ink-soft); text-underline-offset: 3px; }
+
 /* ---------- About ---------- */
 
 .about-section {
