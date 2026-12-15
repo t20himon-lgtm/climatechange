@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore climate change articles, research and environmental news with ClimateSense Nepal.">
-    <title>ClimateSense Nepal | Climate Article Hub</title>
+    <meta name="description" content="Interactive charts of Nepal's changing climate, plus trusted articles, a global warming timeline and climate quizzes.">
+    <title>ClimateSense Nepal | Nepal climate data, articles and quizzes</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 27 11 8l6 11 4-6 10 14Z' fill='%23f2b84b'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,14 +23,14 @@
 
         <nav aria-label="Main">
             <a href="#home">Home</a>
+            <a href="#nepal">Nepal data</a>
+            <a href="#global">Global</a>
             <a href="#articles">Articles</a>
-            <a href="#timeline">Timeline</a>
             <a href="#quiz">Quiz</a>
             <a href="#about">About</a>
-            <a href="#team">Team</a>
         </nav>
 
-        <a href="#articles" class="nav-button">Browse articles</a>
+        <a href="#nepal" class="nav-button">Explore the data</a>
     </header>
 
 
@@ -41,11 +42,14 @@
             </h1>
 
             <p>
-                Trusted research and articles on climate change, with a focus
-                on what it means for Nepal and the Himalaya.
+                Interactive charts of Nepal's changing climate, backed by trusted
+                research on what it means for the Himalaya and the people who live there.
             </p>
 
-            <a href="#articles" class="primary-button">Browse articles</a>
+            <div class="hero-actions">
+                <a href="#nepal" class="primary-button">Explore Nepal's climate data</a>
+                <a href="#articles" class="secondary-button">Browse articles</a>
+            </div>
         </div>
 
         <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
@@ -54,6 +58,30 @@
             <path class="ridge mid" d="M0 262 150 215 260 245 400 175 520 240 640 200 780 255 910 190 1040 250 1180 205 1320 250 1440 225V320H0Z"/>
             <path class="ridge front" d="M0 302 180 272 340 296 520 258 700 302 880 268 1060 302 1240 274 1440 298V320H0Z"/>
         </svg>
+    </section>
+
+
+    <section class="nepal-section" id="nepal">
+        <div class="nepal-inner">
+            <p class="eyebrow">Nepal climate data</p>
+            <h2>Nepal's climate is already changing</h2>
+            <p class="nepal-intro">
+                Measurements from Nepal's Department of Hydrology and Meteorology, glacier surveys by ICIMOD
+                and national emissions reports, drawn as charts you can hover, tap and explore.
+            </p>
+
+            <ul class="nepal-stats" aria-label="Nepal climate at a glance">
+                <li><strong>+0.56&nbsp;&deg;C</strong><span>per decade rise in Nepal's maximum temperature, 1971&ndash;2014</span></li>
+                <li><strong>&minus;24%</strong><span>of Nepal's glacier area lost between 1980 and 2010</span></li>
+                <li><strong>2021&ndash;25</strong><span>the five years with the warmest nights since national records began in 1981</span></li>
+                <li><strong>&asymp;80%</strong><span>of Nepal's yearly rain falls in the four monsoon months</span></li>
+            </ul>
+
+            <div class="dc-tabs" role="tablist" aria-label="Nepal climate topics" id="nepalTabs"></div>
+            <div class="dc-panels" id="nepalPanels">
+                <noscript><p class="dc-nojs">The charts need JavaScript. Sources are linked under each chart once it loads.</p></noscript>
+            </div>
+        </div>
     </section>
 
 
@@ -92,10 +120,11 @@
     </main>
 
 
-    <section class="timeline-section" id="timeline">
+    <section class="timeline-section" id="global">
         <div class="timeline-inner">
+            <p class="eyebrow">The global picture</p>
             <h2>Climate past, present and future</h2>
-            <p>How much the world has warmed since 1850, and where it could be by 2100.</p>
+            <p>How much the world has warmed since 1850, how much carbon dioxide has built up, and where we could be by 2100.</p>
 
             <figure class="chart-card">
                 <div class="chart-scroll"><div id="climateChart"></div></div>
@@ -104,6 +133,17 @@
                     averages and yearly figures from the IPCC and WMO. Future lines pass through the IPCC's
                     20-year averages for 2021&ndash;2040, 2041&ndash;2060 and 2081&ndash;2100. The shaded bars show the
                     very likely range for 2081&ndash;2100.
+                </figcaption>
+            </figure>
+
+            <figure class="chart-card dc-anim" id="co2Card">
+                <h3 class="dc-title">Carbon dioxide in the air keeps climbing</h3>
+                <p class="dc-lede">Yearly average at Mauna Loa, Hawaii, compared with about 280 ppm before the Industrial Revolution.</p>
+                <div class="chart-scroll"><div id="co2Chart"></div></div>
+                <figcaption>
+                    Rounded yearly averages in parts per million (ppm), the world's longest direct record of
+                    atmospheric CO&#8322;. Source:
+                    <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noopener noreferrer">NOAA Global Monitoring Laboratory</a>.
                 </figcaption>
             </figure>
 
@@ -152,26 +192,12 @@
         <div class="about-content">
             <h2>Climate knowledge for everyone.</h2>
             <p>
-                ClimateSense Nepal is an educational project that makes climate
-                information easier to find. It links to reliable research,
-                reports and learning resources from organizations around the world.
+                ClimateSense Nepal is an open educational project that makes climate
+                information easier to find and understand. It pairs interactive charts of
+                Nepal's own climate data with links to reliable research, reports and
+                learning resources from organizations around the world.
             </p>
             <a href="#articles" class="primary-button">Start reading</a>
-        </div>
-    </section>
-
-
-    <section class="team-section" id="team">
-        <div class="team-inner">
-            <h2>Meet the team</h2>
-            <p>The people behind ClimateSense Nepal.</p>
-
-            <ul class="team-grid">
-                <li class="team-member"><span class="avatar" aria-hidden="true">D</span><span class="member-name">Drishya</span></li>
-                <li class="team-member"><span class="avatar" aria-hidden="true">A</span><span class="member-name">Aakhyan</span></li>
-                <li class="team-member"><span class="avatar" aria-hidden="true">H</span><span class="member-name">Himon</span></li>
-                <li class="team-member"><span class="avatar" aria-hidden="true">S</span><span class="member-name">Simanta</span></li>
-            </ul>
         </div>
     </section>
 
@@ -185,17 +211,18 @@
 
             <div class="footer-links">
                 <a href="#home">Home</a>
+                <a href="#nepal">Nepal data</a>
+                <a href="#global">Global</a>
                 <a href="#articles">Articles</a>
-                <a href="#timeline">Timeline</a>
                 <a href="#quiz">Quiz</a>
                 <a href="#about">About</a>
-                <a href="#team">Team</a>
             </div>
         </div>
 
-        <div class="copyright">© 2026 ClimateSense Nepal. Educational project.</div>
+        <div class="copyright">© 2026 ClimateSense Nepal. Open educational project (MIT License).</div>
     </footer>
 
     <script src="script.js"></script>
+    <script src="charts.js"></script>
 </body>
 </html>

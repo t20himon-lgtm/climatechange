@@ -9,7 +9,8 @@ const PORT = process.env.PORT || 3000;
 const publicFiles = {
     "/index.html": "text/html; charset=utf-8",
     "/style.css": "text/css; charset=utf-8",
-    "/script.js": "text/javascript; charset=utf-8"
+    "/script.js": "text/javascript; charset=utf-8",
+    "/charts.js": "text/javascript; charset=utf-8"
 };
 
 const securityHeaders = {

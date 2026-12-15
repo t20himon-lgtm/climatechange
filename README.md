@@ -1,171 +1,74 @@
-v<div align="center">
+<div align="center">
 
 # ClimateSense Nepal
 
-**Understand climate. Protect our future.**
+**Nepal's changing climate, in charts you can explore.**
 
-A climate awareness hub for Nepal and the Himalaya, with curated research, an animated climate timeline and interactive quizzes.
+Interactive data from Nepal's weather service and glacier surveys, the global warming picture,
+26 trusted articles and quizzes that explain every answer.
 
-![Status]([
-https://climatechange.thapahimon98.workers.dev/#home))
-![Made with](chat gpt claude)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-3b7547)
 ![Node](https://img.shields.io/badge/node-LTS-2b5f9e)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-[**Live demo**](#) · [**Demo video**](#) · [**Report an issue**](#contributing)
+[Quick start](#quick-start) · [What's inside](#whats-inside) · [Update the data](#update-the-data) · [Contribute](#contributing)
 
 </div>
 
-> Built for the **[tri hackathon]** vibe coding hackathon by **Team [team 40]**.
-
 ---
 
-## Table of contents
+## Why this exists
 
-1. [Overview](#overview)
-2. [Highlights](#highlights)
-3. [Screenshots](#screenshots)
-4. [Features](#features)
-5. [Content and quiz types](#content-and-quiz-types)
-6. [Architecture and design decisions](#architecture-and-design-decisions)
-7. [Getting started](#getting-started)
-8. [Project structure](#project-structure)
-9. [Security](#security)
-10. [Accessibility](#accessibility)
-11. [Data and sources](#data-and-sources)
-12. [How we built it](#how-we-built-it)
-13. [Known limitations](#known-limitations)
-14. [Roadmap](#roadmap)
-15. [Team](#team)
-16. [Contributing](#contributing)
-17. [License](#license)
+Nepal is among the countries most exposed to climate change, from melting Himalayan glaciers to shifting monsoons. Good information exists, but it is scattered across reports and portals, and much of it is written for specialists.
 
----
+ClimateSense Nepal gathers the key numbers in one place, draws them clearly, and links every figure back to its source.
 
-## Overview
+## What's inside
 
-Nepal is among the countries most exposed to climate change, from melting Himalayan glaciers to shifting monsoons. Reliable information exists, but it is spread across dozens of reports and portals, and much of it is written for specialists. Students and everyday readers often do not know where to start or which sources to trust.
+The site has six sections, matching the navigation bar.
 
-**ClimateSense Nepal** does not try to replace the experts. It makes their work easier to find and understand by combining three things in one place:
-
-| Need | What we built |
-| --- | --- |
-| Find trustworthy information | A searchable, filterable hub of 26 hand-picked resources from organizations such as NASA, the IPCC, UNEP and ICIMOD |
-| See the big picture | An animated chart of global warming from 1850 to 2100 across three emissions scenarios |
-| Check what you learned | Quizzes that explain every answer and link to the source |
-
-## Highlights
-
-- **No framework, no build step, zero dependencies.** Clone it and run one command.
-- **Every claim is traceable.** Each article and quiz answer links to its original source.
-- **Polished motion that respects people.** Animations are tasteful and switch off for users who prefer reduced motion.
-- **Hardened by default.** The server exposes only the files the site needs.
-
-## Screenshots
-
-> Add images to a `docs/` folder and update the paths below.
-
-| Home | Articles |
-| --- | --- |
-| ![Home](docs/home.png) | ![Articles](docs/articles.png) |
-
-| Climate timeline | Quiz |
-| --- | --- |
-| ![Timeline](docs/timeline.png) | ![Quiz](docs/quiz.png) |
-
-## Features
-
-### Article hub
-- 26 curated resources from NASA, IPCC, UNEP, ICIMOD, World Bank, WMO, NOAA, UNDP, IEA, IRENA and more.
-- Instant search by topic, title or organization.
-- Category filters: Nepal, Research, Global, Environment and Solutions.
-- Live result count and a clear empty state.
-
-### Animated climate timeline
-- Global warming compared with the 1850–1900 baseline, using IPCC and WMO figures.
-- Covers the past, the present and three future scenarios: low, intermediate and very high emissions.
-- Draws itself from left to right when scrolled into view, with a replay button.
-- Hover a scenario to focus on it.
-
-### Quizzes
-- **Quick climate quiz:** 7 questions, shuffled on every attempt, with an explanation and source link after each answer.
-- **Random quiz picker:** one click selects a surprise quiz from the quick quiz and 7 trusted external quizzes (NASA, US Department of Energy, American Museum of Natural History, Columbia Climate School and others).
-- Each quiz type (Interactive, Collection, Kahoot!, Questions and answers) has its own animated icon.
-
-### Interface
-- Responsive layout from phones to desktops.
-- Animated logo, hero and back-to-top button, ripple feedback on buttons and a click ring elsewhere.
-
-## Content and quiz types
-
-ClimateSense Nepal organizes everything by type, so visitors can quickly find the kind of resource or quiz they want.
-
-### Article categories
-
-Use the filter buttons to browse by category. Each category has its own color on the cards.
-
-| Category | Articles | What you will find |
+| Section | Link | What you get |
 | --- | --- | --- |
-| **Nepal** | 6 | Country climate data, Himalayan research, the National Adaptation Plan and glacial lake flood risk |
-| **Research** | 5 | Scientific evidence, IPCC assessment reports, climate impacts and atmospheric CO₂ |
-| **Global** | 5 | What climate change is, its causes, the Paris Agreement and future projections |
-| **Environment** | 5 | Ocean acidification, forest loss, sustainable development and Himalayan water and ecosystems |
-| **Solutions** | 5 | Adaptation, renewable energy growth, net zero pathways and practical climate solutions |
+| **Home** | `#home` | Introduction and entry points |
+| **Nepal data** | `#nepal` | Nine interactive charts in four themes: Temperature, Rain and monsoon, Glaciers, Emissions and outlook |
+| **Global** | `#global` | Warming from 1850 to 2100 under three emissions scenarios, plus atmospheric CO&#8322; at Mauna Loa |
+| **Articles** | `#articles` | 26 hand-picked resources with instant search and category filters |
+| **Quiz** | `#quiz` | A shuffled 7-question quiz with explanations and sources, plus 7 trusted external quizzes |
+| **About** | `#about` | What the project is and who it is for |
 
-### Quiz types
+Every Nepal chart has hover and tap tooltips, a **View the data** table and a source link.
 
-The quiz section mixes formats so there is something for every kind of learner. Each type has its own icon, which animates on hover, and its own color.
+> **Upgrading from an earlier version?** The `#timeline` anchor is now `#global`. Update any saved or shared links.
 
-| Type | Icon | Quizzes | What it is |
-| --- | --- | --- | --- |
-| **Quick quiz** | Mountain | 1 (7 questions) | Our own built-in quiz. Questions are shuffled every time, and each answer comes with an explanation and a source link. |
-| **Interactive** | Lightning bolt | 4 | Quizzes you take online, in the browser, from NASA, NASA Climate Kids, the American Museum of Natural History and the US Department of Energy. |
-| **Collection** | Stacked layers | 1 | A set of many quizzes on one page, such as NASA's Earth and climate quizzes. |
-| **Kahoot!** | Four shapes | 1 | A game-style quiz played on the Kahoot! platform, from the Columbia Climate School. |
-| **Questions and answers** | Document | 1 | Read-and-reflect questions with the answers at the bottom of the page. |
+### Chart sources
 
-The **random quiz button** picks across all of these types, so visitors can be surprised with a format they might not have tried.
+| Theme | Chart | Source |
+| --- | --- | --- |
+| Temperature | Warming rate by region | Department of Hydrology and Meteorology (DHM), 1971&ndash;2014 trends |
+| Temperature | Ten years with the warmest nights | DHM, *State of the Nepal Climate 2025* |
+| Temperature | Projected warming to the 2090s | Studies cited in *Proceedings of IAHS* (2024) |
+| Rain and monsoon | 2025 rainfall by month, % of normal | DHM, *State of the Nepal Climate 2025* |
+| Rain and monsoon | Monsoon 2025 vs the normal season | DHM, *State of the Nepal Climate 2025* |
+| Rain and monsoon | When Nepal's rain falls | MPRA working paper 98788 |
+| Glaciers | Area, ice reserves and count, 1980&ndash;2010 | ICIMOD |
+| Emissions | Emissions by sector | Nepal's Third National Communication |
+| Emissions | CO&#8322; per person, Nepal and the world | Our World in Data (Global Carbon Budget) |
+| Global | Atmospheric CO&#8322;, 1960&ndash;2024 | NOAA Global Monitoring Laboratory |
+| Global | Warming, 1850&ndash;2100 | IPCC AR6 and WMO |
 
-> **Adding a new type:** set `type` to any new name when you add an entry to `externalQuizzes`. It will show a default question-mark icon until you add a custom icon in `script.js`.
+## Quick start
 
-## Architecture and design decisions
-
-```
-Browser
-  ├── index.html      structure and content
-  ├── style.css       design tokens, layout, animation
-  └── script.js       data, rendering, chart, quizzes
-        ▲
-        │  GET only, three whitelisted files
-Node server (server.js)
-```
-
-| Decision | Reasoning |
-| --- | --- |
-| Plain HTML, CSS and JavaScript | Fast to load, easy to read and no tooling to break during a demo |
-| Hand-built SVG chart | Full control over the animation, with no charting library to download |
-| Data as plain JavaScript arrays | Adding an article or quiz is a one-object change |
-| Delegated event listeners | Click effects work on cards and quiz buttons that are created dynamically |
-| CSS variables for category colors | One source of truth for the visual system |
-| Whitelist-based server | Nothing is exposed unless it is listed on purpose |
-
-## Getting started
-
-**Requirements:** [Node.js](https://nodejs.org/) (a current LTS version is recommended).
+You need [Node.js](https://nodejs.org/) (a current LTS version). There is nothing to install.
 
 ```bash
-# 1. Clone the repository
-git clone [repository-url]
+git clone <your-repository-url>
 cd climatesense-nepal
-
-# 2. Start the site (no npm install needed)
 npm start
 ```
 
 Open **http://localhost:3000**.
 
-To use a different port:
+To use another port:
 
 ```bash
 # macOS / Linux
@@ -175,110 +78,81 @@ PORT=8080 npm start
 $env:PORT=8080; npm start
 ```
 
-### Add your own content
+## Update the data
 
-- **An article:** add an object with `title`, `category`, `description`, `source` and `url` to the `articles` array in `script.js`.
-- **An external quiz:** add an object to `externalQuizzes` with one of the existing types. It gets an icon and joins the random picker automatically.
-- **A quick-quiz question:** add an object to `quizQuestions` with `question`, `options`, `answer` (index), `explanation`, `source` and `url`.
+| To change | Edit |
+| --- | --- |
+| A chart number | The `DATA` block at the top of `charts.js`. The chart, tooltip and data table all update. |
+| A chart's source | The `SOURCES` object in `charts.js`, next to the data |
+| An article | Add an object with `title`, `category`, `description`, `source` and `url` to `articles` in `script.js` |
+| An external quiz | Add an object to `externalQuizzes` in `script.js`. It joins the random picker automatically |
+| A quick-quiz question | Add an object to `quizQuestions` with `question`, `options`, `answer` (index), `explanation`, `source` and `url` |
 
 ## Project structure
 
 ```
 climatesense-nepal/
 ├── index.html      Page structure and content
-├── style.css       Design system, layout and animations
-├── script.js       Articles, chart, quizzes and interactions
+├── style.css       Design system, layout, animation and chart styles
+├── script.js       Articles, global warming chart, quizzes and interactions
+├── charts.js       Nepal and CO2 charts, tabs and tooltips
 ├── server.js       Minimal, hardened Node server
 ├── package.json    Project metadata and start script
-├── docs/           Screenshots for this README
 └── README.md
 ```
 
-## Security
+## How it's built
 
-The server serves only `index.html`, `style.css` and `script.js`. Everything else, including `server.js`, `package.json` and `.git/`, returns `404`. It also:
-
-- accepts only `GET` and `HEAD` requests,
-- handles malformed URLs without crashing,
-- sets `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy` headers,
-- opens all external links with `rel="noopener noreferrer"`,
-- builds page content with `textContent` rather than raw HTML for data-driven elements.
-
-## Accessibility
-
-We built with accessibility in mind:
-
-- Respects `prefers-reduced-motion`: all animation, including the chart, switches off.
-- Visible focus outlines and full keyboard operation.
-- Descriptive ARIA labels, including on the chart and external links.
-- Live regions announce search results and the random quiz pick.
-- Meaningful HTML structure with landmarks and a logical heading order.
-
-We have not run a formal audit, and we welcome feedback.
-
-## Data and sources
-
-Every article and quiz answer links to its original publication. The climate timeline uses:
-
-- [WMO, State of the Global Climate 2025](https://wmo.int/news/media-centre/wmo-confirms-2025-was-one-of-warmest-years-record)
-- [IPCC Sixth Assessment Report](https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-8)
-
-We link to organizations rather than copy their content. All resources remain the property of their publishers.
-
-## How we built it
-
-This project was built by **vibe coding**: describing what we wanted in plain language and iterating with AI coding assistants (**Claude** and **ChatGPT**) instead of writing every line by hand.
-
-| The AI helped with | The team was responsible for |
+| Choice | Why |
 | --- | --- |
-| Generating and refining code, styling and animations | The idea, audience and feature set |
-| Suggesting structure and fixing bugs | Choosing and verifying sources, so every link and figure is real |
-| Producing documentation drafts | Reviewing, testing and deciding what ships |
-| | Design direction: the mountain theme, colors and tone |
+| Plain HTML, CSS and JavaScript | Fast to load, easy to read, nothing to break |
+| Hand-built SVG charts | Full control over animation and accessibility, no charting library to download |
+| Chart data as plain, sourced arrays | Every number is easy to check and update |
+| Honest axes | Bar charts start at zero; the warm-nights dot chart states where its axis starts |
+| Whitelist-based server | Nothing is exposed unless it is listed on purpose |
 
-We are open about this because we think it is the right way to build with AI: the tools speed up the work, while people stay accountable for the result.
+**Security.** The server serves only `index.html`, `style.css`, `script.js` and `charts.js`; everything else, including `server.js`, `package.json` and `.git/`, returns `404`. It accepts only `GET` and `HEAD`, handles malformed URLs without crashing, and sets `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy` headers. External links use `rel="noopener noreferrer"` and tooltips are built with `textContent`, not raw HTML.
 
-## Known limitations
+**Accessibility.** Animation switches off under `prefers-reduced-motion`. Every chart has a screen-reader description, and Nepal charts have data tables. Tabs follow the ARIA tab pattern with arrow, Home and End keys. Focus outlines are visible, everything works from the keyboard, and live regions announce search results and the random quiz pick. A formal audit has not been done yet.
 
-- Content is in English only.
+## Data notes and limitations
+
+- Charts show published figures, rounded as the source rounds them (for example, CO&#8322; to 0.1 ppm).
+- The regional chart shows the rise in **maximum** temperature (DHM, 1971&ndash;2014). It is not the same measure as global mean warming, so don't compare the two directly.
+- The projection chart combines studies with different baselines and model generations. Compare ranges, not exact values.
+- Emissions sector shares differ between inventories, years and methods. The chart uses the Third National Communication; the government's 2021 long-term strategy gives a different 2019 split (54% energy, 46% other).
+- World per-person CO&#8322; is approximate ("just under 5 tonnes" in the source).
+- Seasonal rainfall shares come from a working paper, not an official DHM table. The winter share is the remainder.
 - External articles and quizzes belong to third-party sites and may move or change.
-- The built-in quiz is short, at 7 questions.
-- Timeline values are rounded period averages and projections, not forecasts for a specific year.
-- No automated tests yet.
+- English only, and there are no automated tests yet.
 
 ## Roadmap
 
-- [ ] Nepali-language version of the site and quizzes
-- [ ] Province-level climate data for Nepal
+- [ ] Nepali-language version of the site and charts
+- [ ] Province- and district-level climate data
+- [ ] A long yearly Nepal temperature series, once openly licensed data is available
+- [ ] Glacial lake outburst flood risk map
 - [ ] More quiz questions and shareable scores
-- [ ] More quiz types, such as true or false, picture quizzes and timed challenges
 - [ ] Dark mode
 - [ ] Offline support as a progressive web app
 - [ ] Automated tests and a formal accessibility audit
 
-## Team
-
-| Name | Role |
-| team 40 | |
-| Drishya | [leader] |
-| Aakhyan | [lecturer] |
-| Himon | [coder] |
-| Simanta | [researcher] |
-
 ## Contributing
 
-Issues and pull requests are welcome.
+Issues and pull requests are welcome. If you spot an error in the data, please open an issue with the correct figure and its source.
 
 1. Fork the repository and create a branch: `git checkout -b feature/your-idea`
 2. Make your changes and test them locally with `npm start`.
 3. Commit with a clear message and open a pull request describing what changed and why.
 
-When you add content, please link to the original source and prefer organizations such as UN agencies, national agencies and peer-reviewed research.
+When you add content or data, link to the original source and prefer national agencies, UN bodies and peer-reviewed research.
 
-## License
+## AI assistance
+
+Built with help from AI coding assistants (Claude and ChatGPT) for code, styling and documentation. People choose the sources, check every figure against its published source and decide what ships.
+
+## License and thanks
 
 Released under the [MIT License](https://opensource.org/licenses/MIT).
 
-## Acknowledgements
-
-Thanks to NASA, the IPCC, WMO, UNEP, ICIMOD, the World Bank and every organization whose open climate work this project links to, and to the hackathon organizers and mentors.
+Thanks to Nepal's Department of Hydrology and Meteorology, ICIMOD, NOAA, NASA, the IPCC, WMO, UNEP, the World Bank, Our World in Data and every organization whose open climate work this project builds on or links to.

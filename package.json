@@ -1,8 +1,8 @@
 
 {
     "name": "climatesense-nepal",
-    "version": "1.0.0",
-    "description": "Climate awareness and article hub for Nepal",
+    "version": "2.0.0",
+    "description": "Nepal climate data charts, articles and quizzes",
     "main": "server.js",
     "scripts": {
         "start": "node server.js"
@@ -11,7 +11,8 @@
         "climate",
         "nepal",
         "environment",
-        "education"
+        "education",
+        "data-visualization"
     ],
     "license": "MIT"
 }
